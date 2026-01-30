@@ -1,0 +1,116 @@
+# ===============================
+# PROYECTO PORTAFOLIO CON DOCKER
+# Autor: Isaac Hakim Ríos Pacheco
+# ===============================
+
+
+# --------------------------------
+# CREACIÓN DE VOLÚMENES DOCKER
+# --------------------------------
+
+docker volume create portafolio_web
+docker volume create portafolio_api
+docker volume create portafolio_logs
+
+docker volume ls
+docker volume inspect portafolio_web
+docker volume inspect portafolio_api
+docker volume inspect portafolio_logs
+
+
+# --------------------------------
+# CREACIÓN DE CONTENEDORES NGINX
+# --------------------------------
+
+# Contenedor Frontend
+docker run -d -p 8080:80 \
+--name portafolio-frontend \
+-v portafolio_web:/usr/share/nginx/html \
+nginx
+
+# Contenedor API Mock
+docker run -d -p 8081:80 \
+--name portafolio-api \
+-v portafolio_api:/usr/share/nginx/html \
+nginx
+
+# Contenedor Admin
+docker run -d -p 8082:80 \
+--name portafolio-admin \
+-v portafolio_logs:/usr/share/nginx/html \
+nginx
+
+
+# --------------------------------
+# VERIFICACIÓN DE CONTENEDORES
+# --------------------------------
+
+docker ps
+docker ps -a
+
+
+# --------------------------------
+# COPIAR ARCHIVOS A LOS VOLÚMENES
+# --------------------------------
+
+docker cp frontend/. portafolio-frontend:/usr/share/nginx/html
+docker cp api/. portafolio-api:/usr/share/nginx/html
+docker cp admin/. portafolio-admin:/usr/share/nginx/html
+
+
+# --------------------------------
+# ACCESO A LOS CONTENEDORES
+# --------------------------------
+
+docker exec -it portafolio-frontend bash
+docker exec -it portafolio-api bash
+docker exec -it portafolio-admin bash
+
+
+# --------------------------------
+# VER LOGS DE LOS CONTENEDORES
+# --------------------------------
+
+docker logs portafolio-frontend
+docker logs portafolio-api
+docker logs portafolio-admin
+
+
+# --------------------------------
+# GESTIÓN DE CONTENEDORES
+# --------------------------------
+
+docker stop portafolio-frontend
+docker start portafolio-frontend
+docker restart portafolio-frontend
+
+
+# --------------------------------
+# PRUEBA DE PERSISTENCIA DE DATOS
+# --------------------------------
+
+# 1. Detener el contenedor frontend
+docker stop portafolio-frontend
+
+# 2. Eliminar el contenedor frontend
+docker rm portafolio-frontend
+
+# 3. Recrear el contenedor usando el MISMO volumen
+docker run -d -p 8080:80 \
+--name portafolio-frontend \
+-v portafolio_web:/usr/share/nginx/html \
+nginx
+
+# 4. Verificar que el contenido sigue disponible
+curl http://localhost:8080
+
+docker ps
+
+
+# --------------------------------
+# LIMPIEZA DEL SISTEMA (OPCIONAL)
+# --------------------------------
+
+docker stop portafolio-frontend portafolio-api portafolio-admin
+docker rm portafolio-frontend portafolio-api portafolio-admin
+docker volume rm portafolio_web portafolio_api portafolio_logs

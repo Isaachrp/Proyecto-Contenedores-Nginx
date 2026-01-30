@@ -1,0 +1,26 @@
+{
+"proyectos": [
+{
+"id": 1,
+"nombre": "Sistema de Gestión Escolar",
+"tecnologias": ["PHP", "MySQL", "Bootstrap"],
+"fecha": "2024",
+"descripcion": "Sistema para administrar alumnos y calificaciones"
+},
+{
+"id": 2,
+"nombre": "Aplicación Móvil de Tareas",
+"tecnologias": ["React Native", "Firebase"],
+"fecha": "2024",
+"descripcion": "App para gestión de tareas diarias"
+},
+
+{
+"id": 3,
+"nombre": "Portafolio Web con Docker",
+"tecnologias": ["Docker", "NGINX", "HTML", "CSS"],
+"fecha": "2025",
+"descripcion": "Este mismo proyecto integrador"
+}
+]
+}

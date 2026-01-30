@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Logs y Estado del Sistema</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header>
+    <h1>Logs y Estado del Sistema</h1>
+</header>
+
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="http://localhost:8080" target="_blank">Frontend</a>
+</nav>
+
+<main>
+    <section class="card">
+        <h2>Cómo ver los logs de los contenedores</h2>
+        <pre>
+docker logs portafolio-frontend
+docker logs portafolio-api
+docker logs portafolio-admin
+        </pre>
+    </section>
+
+    <section class="card">
+        <h2>Comandos útiles de Docker</h2>
+        <pre>
+docker ps
+docker ps -a
+docker stop portafolio-frontend
+docker start portafolio-frontend
+docker restart portafolio-frontend
+docker exec -it portafolio-frontend bash
+        </pre>
+    </section>
+
+    <section class="card">
+        <h2>Estado del Sistema</h2>
+        <p>✔ Todos los contenedores están activos</p>
+        <p>✔ Volúmenes montados correctamente</p>
+        <p>✔ Servicios accesibles desde navegador</p>
+    </section>
+</main>
+
+<footer>
+    <p>Monitoreo simulado del sistema</p>
+</footer>
+
+</body>
+</html>

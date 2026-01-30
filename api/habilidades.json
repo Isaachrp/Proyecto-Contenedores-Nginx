@@ -1,0 +1,20 @@
+{
+"habilidades": [
+{
+"categoria": "Frontend",
+"tecnologias": ["HTML5", "CSS3", "JavaScript"]
+},
+{
+"categoria": "Backend",
+"tecnologias": ["PHP", "Python", "Node.js"]
+},
+{
+"categoria": "DevOps",
+"tecnologias": ["Docker", "Git", "Linux"]
+},
+{
+"categoria": "Bases de Datos",
+"tecnologias": ["MySQL", "PostgreSQL", "MongoDB"]
+}
+]
+}

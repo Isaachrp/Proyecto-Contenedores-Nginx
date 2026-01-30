@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administración - Portafolio</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header>
+    <h1>Panel de Administración - Portafolio</h1>
+</header>
+
+<nav>
+    <a href="http://localhost:8080" target="_blank">Frontend</a>
+    <a href="http://localhost:8081/proyectos.json" target="_blank">API Proyectos</a>
+    <a href="http://localhost:8081/habilidades.json" target="_blank">API Habilidades</a>
+</nav>
+
+<main>
+    <section class="cards">
+        <div class="card">
+            <h3>Total de Proyectos</h3>
+            <p>3</p>
+        </div>
+
+        <div class="card">
+            <h3>Tecnologías Dominadas</h3>
+            <p>8</p>
+        </div>
+
+        <div class="card">
+            <h3>Años de Experiencia</h3>
+            <p>1</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Estado de los Contenedores</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Contenedor</th>
+                    <th>Puerto</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>portafolio-frontend</td>
+                    <td>8080</td>
+                    <td class="ok">Corriendo</td>
+                </tr>
+                <tr>
+                    <td>portafolio-api</td>
+                    <td>8081</td>
+                    <td class="ok">Corriendo</td>
+                </tr>
+                <tr>
+                    <td>portafolio-admin</td>
+                    <td>8082</td>
+                    <td class="ok">Corriendo</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <p>Panel Administrativo - Docker & NGINX</p>
+</footer>
+
+</body>
+</html>
